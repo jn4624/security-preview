@@ -71,7 +71,7 @@ public class SecurityConfig {
 			.formLogin(AbstractHttpConfigurer::disable)
 			.addFilterAt(restApiLoginAuthFilter, UsernamePasswordAuthenticationFilter.class)
 			.authorizeHttpRequests(auth ->
-				auth.requestMatchers(loginMatcher).permitAll().anyRequest().authenticated())
+				auth.requestMatchers("/api/v1/auth/login", "/ws/v1/connect").permitAll().anyRequest().authenticated())
 			.logout(logout ->
 				logout.logoutUrl("/api/v1/auth/logout").logoutSuccessHandler(this::logoutHandler));
 
