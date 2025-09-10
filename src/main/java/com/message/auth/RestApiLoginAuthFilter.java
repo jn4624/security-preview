@@ -59,6 +59,8 @@ public class RestApiLoginAuthFilter extends AbstractAuthenticationProcessingFilt
 		  - Security5까지는 자동 저장이 되었지만 Security6부터는 자동 저장이 되지 않아 개발자가 명시적으로 설정해줘야 한다.
 		 */
 		SecurityContext securityContext = SecurityContextHolder.getContext();
+		// 세션 정보에 비밀번호 노출을 피하기 위해
+		((MessageUserDetails) authResult.getPrincipal()).erasePassword();
 		securityContext.setAuthentication(authResult);
 		// contextRepository에 저장을 해야 인증 상태가 유지된다.
 		HttpSessionSecurityContextRepository contextRepository = new HttpSessionSecurityContextRepository();

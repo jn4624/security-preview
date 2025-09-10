@@ -1,6 +1,6 @@
 spring:
   application:
-    name: session-using-db
+    name: session-using-db-redis
   datasource:
     hikari:
       jdbc-url: jdbc:mysql://localhost:13306/message_system
@@ -23,6 +23,9 @@ spring:
   sql:
     init:
       mode: always # prod: never
-#logging:
-#  level:
-#    com.zaxxer.hikari: debug
+  data:
+    redis:
+      host: localhost
+      port: 16379
+      repositories:
+        enabled: false
